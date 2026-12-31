@@ -1,5 +1,7 @@
 # Session Management
 
+<!-- Changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 Run multiple isolated browser sessions with state persistence, auto-save/restore, and encrypted storage.
 
 ## Table of Contents

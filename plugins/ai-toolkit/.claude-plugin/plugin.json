@@ -1,10 +1,10 @@
 {
   "name": "atk",
-  "version": "2.0.13",
+  "version": "2.0.14",
   "description": "AI/LLM development toolkit - 16 skills, 1 agent, 25 commands for AI-native development patterns",
   "author": {
     "name": "Arie Goldkin",
-    "email": "ariegoldkin88@gmail.com"
+    "email": "34339295+ArieGoldkin@users.noreply.github.com"
   },
   "homepage": "https://github.com/ArieGoldkin/claude-forge/blob/main/plugins/ai-toolkit/README.md",
   "repository": "https://github.com/ArieGoldkin/claude-forge",

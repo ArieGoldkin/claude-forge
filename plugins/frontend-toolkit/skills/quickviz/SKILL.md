@@ -146,3 +146,7 @@ The divider is the point of the diagram. Place it explicitly, or the form carrie
 
 - **`ascii-visualizer`** — the craft reference for diagrams written into files. ASCII-only palette; alignment rules, templates, and worked examples live there.
 - **`playground`** — single-file interactive HTML explorers, when the deliverable is a persisted artifact rather than a chat answer.
+
+---
+
+License text for the credit above: `THIRD_PARTY_NOTICES.md` in the plugin folder.

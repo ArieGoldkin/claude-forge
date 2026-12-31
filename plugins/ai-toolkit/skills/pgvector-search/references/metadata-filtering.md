@@ -6,11 +6,11 @@
 - [Pre-Filtering (Before Search)](#pre-filtering-before-search)
 - [Post-Filtering (After Search)](#post-filtering-after-search)
 - [Score Boosting Strategies](#score-boosting-strategies)
-  - [1. Section Title Matching (Acme)](#1-section-title-matching-acme)
-  - [2. Document Path Matching (Acme)](#2-document-path-matching-acme)
+  - [1. Section Title Matching (SkillForge)](#1-section-title-matching-skillforge)
+  - [2. Document Path Matching (SkillForge)](#2-document-path-matching-skillforge)
   - [3. Content Type Boosting](#3-content-type-boosting)
   - [4. Recency Boosting](#4-recency-boosting)
-- [Combined Boosting (Acme)](#combined-boosting-acme)
+- [Combined Boosting (SkillForge)](#combined-boosting-skillforge)
 - [Faceted Search](#faceted-search)
 - [Testing Boosting Strategies](#testing-boosting-strategies)
 - [Common Pitfalls](#common-pitfalls)
@@ -88,7 +88,7 @@ filtered = [
 
 ## Score Boosting Strategies
 
-### 1. Section Title Matching (Acme)
+### 1. Section Title Matching (SkillForge)
 
 ```python
 def boost_section_title(chunk: Chunk, query: str, base_score: float) -> float:
@@ -113,13 +113,13 @@ def boost_section_title(chunk: Chunk, query: str, base_score: float) -> float:
 # Match: YES → 1.5x boost
 ```
 
-**Acme Result:**
+**SkillForge result** (reported by the source project, not measured here):
 - **Before:** 91.1% pass rate, 0.647 MRR (Hard queries)
 - **After:** 91.4% pass rate, 0.678 MRR (+4.8% MRR)
 
 ---
 
-### 2. Document Path Matching (Acme)
+### 2. Document Path Matching (SkillForge)
 
 ```python
 def boost_document_path(chunk: Chunk, query: str, base_score: float) -> float:
@@ -145,7 +145,7 @@ def boost_document_path(chunk: Chunk, query: str, base_score: float) -> float:
 # Match: YES (backend, API) → 1.15x boost
 ```
 
-**Acme Result:**
+**SkillForge result** (reported by the source project, not measured here):
 - **Before:** 91.4% pass rate, 0.678 MRR
 - **After:** 91.6% pass rate, 0.686 MRR (+1.2% MRR)
 
@@ -198,7 +198,7 @@ def boost_by_recency(chunk: Chunk, base_score: float) -> float:
 
 ---
 
-## Combined Boosting (Acme)
+## Combined Boosting (SkillForge)
 
 ```python
 # backend/app/shared/services/search/search_service.py
@@ -245,7 +245,7 @@ async def hybrid_search_with_boosting(
     return chunks[:top_k]
 ```
 
-**Cumulative Acme Results:**
+**Cumulative SkillForge results** (reported by the source project, not measured here):
 - **Base RRF:** 91.1% pass rate, 0.647 MRR
 - **+ Title boost:** 91.4% pass rate, 0.678 MRR (+4.8% MRR)
 - **+ Path boost:** 91.6% pass rate, 0.686 MRR (+1.2% MRR)
@@ -409,6 +409,6 @@ CREATE INDEX idx_chunks_content_type ON chunks(content_type);
 
 ## References
 
-- Acme: `backend/app/shared/services/search/search_service.py`
-- Acme: `backend/app/core/constants.py` (boost factors)
+- SkillForge: `backend/app/shared/services/search/search_service.py`
+- SkillForge: `backend/app/core/constants.py` (boost factors)
 - [PostgreSQL GIN Indexes](https://www.postgresql.org/docs/current/gin.html)

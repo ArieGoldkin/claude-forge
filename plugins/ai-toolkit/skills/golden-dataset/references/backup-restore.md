@@ -77,7 +77,7 @@ def serialize_chunk(chunk: Chunk) -> dict:
 ```
 
 **Why exclude embeddings?**
-- Smaller backup files (415 chunks × 1024 dims × 4 bytes = 1.7 MB saved)
+- Smaller backup files (for the source project's 415 chunks: 415 × 1024 dims × 4 bytes = 1.7 MB saved)
 - Model independence (can restore with different model)
 - Version control friendly (JSON diffs are meaningful)
 
@@ -258,7 +258,7 @@ async def regenerate_embeddings():
         print("✅ Embeddings regenerated")
 ```
 
-**Runtime:** ~415 chunks × 200ms = ~83 seconds
+**Runtime:** the source project (OrchestKit) reported ~200ms per chunk, so ~83 seconds for its 415 chunks
 
 ---
 
@@ -275,7 +275,7 @@ pg_dump $DATABASE_URL \
   --data-only \
   --file=backend/data/golden_dataset_dump.sql
 
-# ~5 MB for 98 analyses + 415 chunks (includes embeddings)
+# ~5 MB for the source project's 98 analyses + 415 chunks (includes embeddings)
 ```
 
 ### Restore from SQL Dump

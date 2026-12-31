@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conduct · the execution-topology router</title>
+<title>Conduct (removed in etk 2.20.0) · the execution-topology router</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <style>
 :root{
@@ -154,6 +154,11 @@ footer a{color:var(--pg-muted)}
 </nav>
 
 <main>
+  <div class="callout red" role="note">
+    <p><b>Kept for history: this skill no longer exists.</b> <code>/etk:conduct</code> and the <code>cmux</code>
+    skill it was built on were removed in etk 2.20.0 (2026-12-31). The command, and the paths to
+    both skills, don’t work any more. To choose how to run a piece of work, use <code>/etk:auto-research</code>.</p>
+  </div>
   <div class="pills">
     <span class="pill on">snapshot · etk 2.17.1</span>
     <span class="pill">cmux 0.64.20</span>
@@ -370,7 +375,7 @@ flowchart TB
           <p class="why" id="degrade" style="margin-bottom:0"></p>
         </div>
         <div class="emit">
-          <div class="bar"><span>What conduct emits — paste back to Claude</span><button id="copy">Copy</button></div>
+          <div class="bar"><span>What conduct printed — no longer a working command</span></div>
           <pre id="out"></pre>
         </div>
         <p class="sr" aria-live="polite" id="live"></p>
@@ -586,7 +591,7 @@ flowchart LR
     <div class="qf" data-q="Notes"><h4>Anything else</h4><textarea id="notes" placeholder="Constraints, disagreements, a different next step…"></textarea></div>
 
     <div class="emit">
-      <div class="bar"><span>Decision reply — paste back to Claude</span><button id="copy2">Copy</button></div>
+      <div class="bar"><span>Decision reply — no longer needed</span></div>
       <pre id="reply"></pre>
     </div>
   </section>
@@ -778,17 +783,6 @@ document.querySelectorAll("#open .qf .opts").forEach(g=>{
 });
 document.getElementById("notes").addEventListener("input", updateReply);
 updateReply();
-
-/* ── copy buttons ───────────────────────────────────── */
-function wireCopy(btnId, srcId){
-  const b=document.getElementById(btnId);
-  b.addEventListener("click", ()=>{
-    navigator.clipboard.writeText(document.getElementById(srcId).textContent).then(()=>{
-      const t=b.textContent; b.textContent="Copied!"; setTimeout(()=>b.textContent=t, 1200);
-    });
-  });
-}
-wireCopy("copy","out"); wireCopy("copy2","reply");
 
 /* ── scroll-spy ─────────────────────────────────────── */
 const navLinks=[...document.querySelectorAll("nav a")];

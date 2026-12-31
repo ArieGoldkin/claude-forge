@@ -220,3 +220,7 @@ MCP setup and use cases: `${CLAUDE_SKILL_DIR}/references/mcp-integration.md`
 - `ai-ui-generation` — Decision framework: when to use json-render vs Stitch vs manual components
 - `shadcn` — shadcn/ui component patterns (complements `@json-render/shadcn`)
 - `design-system-tokens` — Design token management for catalog prop constraints
+
+---
+
+Credit: some examples are changed from [json-render](https://github.com/vercel-labs/json-render) (Apache-2.0). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

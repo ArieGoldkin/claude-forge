@@ -96,7 +96,7 @@ agent-browser --session scrape2 get text body > site2.txt
 ## Best Practices
 
 1. **Minimize Browser Usage**
-   - Always try `WebFetch` first (10x faster, no browser overhead)
+   - Always try `WebFetch` first (faster, no browser overhead)
    - Cache extracted content to avoid re-scraping
    - Use `get text @e#` to extract only needed content
 
@@ -153,3 +153,7 @@ User requests content from URL
 
 - `agent-browser` - Full command reference and core workflow
 - `streaming-api-patterns` - Handle SSE progress updates
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT), and changed from [Vercel's agent-browser](https://github.com/vercel-labs/agent-browser) (Apache-2.0). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

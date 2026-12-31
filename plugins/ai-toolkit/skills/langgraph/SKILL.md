@@ -95,3 +95,7 @@ See [examples/](${CLAUDE_SKILL_DIR}/examples/) for complete workflow implementat
 - `type-safety-validation` -- Pydantic patterns
 - `api-design-framework` -- Review API design
 - `database-schema-designer` -- PostgreSQL setup
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

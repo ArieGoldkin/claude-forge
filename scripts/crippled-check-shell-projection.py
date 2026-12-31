@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path("/Users/ariegoldkin/Arie/projects/claude-plugins-main")
+ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "shared/hooks-infra/src/lib/shell-projection.ts"
 HOOKS = ROOT / "plugins/continuity-toolkit/hooks"
 

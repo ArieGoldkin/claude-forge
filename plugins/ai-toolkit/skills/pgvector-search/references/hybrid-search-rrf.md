@@ -7,7 +7,7 @@
   - [RRF Algorithm](#rrf-algorithm)
   - [Why k=60?](#why-k60)
 - [SQL Implementation](#sql-implementation)
-- [Python Implementation (Acme)](#python-implementation-acme)
+- [Python Implementation (SkillForge)](#python-implementation-skillforge)
 - [Fetch Multiplier Optimization](#fetch-multiplier-optimization)
 - [Debugging RRF](#debugging-rrf)
 - [Common Pitfalls](#common-pitfalls)
@@ -56,7 +56,7 @@ def rrf_score(ranks: list[int], k: int = 60) -> float:
 - **k=60 is empirically optimal** (research paper: "Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods")
 - Smaller k: Top results dominate
 - Larger k: All ranks weighted more equally
-- **Acme uses k=60 (standard)**
+- **SkillForge uses k=60 (standard)**
 
 ---
 
@@ -111,7 +111,7 @@ ORDER BY r.rrf_score DESC;
 
 ---
 
-## Python Implementation (Acme)
+## Python Implementation (SkillForge)
 
 ```python
 # backend/app/shared/services/search/search_service.py
@@ -199,13 +199,13 @@ class SearchService:
 # → High overlap, excellent RRF performance
 ```
 
-**Acme Results:**
+**SkillForge results** (reported by the source project, not measured here):
 - **1x multiplier:** 87.2% pass rate
 - **2x multiplier:** 89.5% pass rate (+2.3%)
 - **3x multiplier:** 91.1% pass rate (+1.6%)
 - **4x multiplier:** 91.3% pass rate (+0.2%, diminishing returns)
 
-**Acme uses 3x (optimal).**
+**SkillForge chose 3x. Measure on your own data.**
 
 ---
 
@@ -279,7 +279,7 @@ FULL OUTER JOIN keyword_results k ON v.id = k.id
 
 - [Original RRF Paper (2009)](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf)
 - [PGVector Documentation](https://github.com/pgvector/pgvector)
-- Acme: `backend/app/db/repositories/chunk_repository.py`
+- SkillForge: `backend/app/db/repositories/chunk_repository.py`
 
 ---
 

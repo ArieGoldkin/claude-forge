@@ -58,4 +58,4 @@ cd hooks && npm install && npm run build && npm test
 
 ---
 
-**Version**: 2.4.0
+**Version**: 2.4.1

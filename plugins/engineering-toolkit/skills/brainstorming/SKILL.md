@@ -314,3 +314,7 @@ Load as needed during brainstorming:
 Output templates (use only if user requests):
 - `assets/design-doc-template.md` — structured design document format
 - `assets/decision-matrix-template.md` — weighted decision comparison format
+
+---
+
+Credit: parts of the agent prompts are adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

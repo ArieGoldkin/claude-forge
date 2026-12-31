@@ -279,7 +279,7 @@ poetry run python scripts/backup_golden_dataset.py verify
 poetry run pytest tests/integration/test_retrieval_quality.py
 
 # 4. Check for regressions
-# Expected: 91.6% pass rate, 0.777 MRR
+# Expected: the pass rate and MRR of your last recorded run
 # If lower, investigate before deploying
 ```
 

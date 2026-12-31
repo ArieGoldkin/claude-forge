@@ -212,3 +212,7 @@ Evaluate:
 - `embeddings` - Creating vectors for retrieval
 - `pgvector-search` - Hybrid search with PostgreSQL
 - `hyde-search` - Hypothetical document embeddings
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

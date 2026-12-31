@@ -53,7 +53,7 @@ Most of our ~85 skills fail that rule, and that's expected — three buckets are
   etk's `coding-standards`, `security-checklist`, `testing-strategy-builder`, `zoom-out`, `caveman`.
   They have no "observe → report" action; scheduling one does nothing.
 - **Interactive orchestrators** — need a human decision each run: `brainstorming`, `develop`,
-  `prepare-pr`, `cmux`, `start-parallel` / `sync-parallel` / `allocate-tasks-parallel`.
+  `prepare-pr`, `start-parallel` / `sync-parallel` / `allocate-tasks-parallel`.
 - **Setup / one-shot / session-lifecycle** — run once or per session, not on a cadence: `setup-*`,
   `generate-agents-md`, `resume-session`, `save-state`, `create-handoff`, `archive-*`.
 

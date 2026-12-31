@@ -104,3 +104,7 @@ Use the project's package runner (`npx`, `pnpm dlx`, or `bunx --bun`) based on l
 - **Styling rules**: See `${CLAUDE_SKILL_DIR}/references/styling.md`
 - **Base vs Radix differences**: See `${CLAUDE_SKILL_DIR}/references/base-vs-radix.md`
 - **Customization & theming**: See `${CLAUDE_SKILL_DIR}/references/customization.md`
+
+---
+
+Credit: adapted from the official [shadcn/ui](https://github.com/shadcn-ui/ui) skill (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

@@ -20,8 +20,8 @@ skill. Any design that assumes nested delegation is dead on arrival; the main lo
 orchestrator.
 
 > **Cross-process carve-out**: the constraint binds *within one session*. Independent CC sessions
-> in cmux panes are each their own main loop — a third tier is reachable by *composition across
-> sessions*, never by nesting (`cmux/references/agent-fleets.md`).
+> in separate terminals are each their own main loop — a third tier is reachable by *composition
+> across sessions*, never by nesting.
 
 ## The four rungs
 

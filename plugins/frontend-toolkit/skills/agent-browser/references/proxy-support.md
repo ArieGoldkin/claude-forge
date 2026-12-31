@@ -1,5 +1,7 @@
 # Proxy Support
 
+<!-- Contains passages changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 Route browser traffic through HTTP, HTTPS, or SOCKS proxies.
 
 ## Table of Contents

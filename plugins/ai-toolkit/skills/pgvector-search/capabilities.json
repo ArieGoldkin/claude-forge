@@ -76,7 +76,7 @@
       "solves": [
         "How do I index PGVector for performance?",
         "HNSW vs IVFFlat comparison",
-        "Optimize vector search speed (17x faster)",
+        "Optimize vector search speed",
         "Scale to millions of vectors"
       ],
       "reference_file": "SKILL.md#hnsw-vs-ivfflat-indexes",
@@ -87,7 +87,7 @@
       "solves": [
         "How do I optimize keyword search performance?",
         "Pre-compute tsvector vs query-time computation",
-        "5-10x speedup with indexed tsvector",
+        "Faster keyword search with indexed tsvector",
         "Use GENERATED ALWAYS AS column"
       ],
       "reference_file": "SKILL.md#pre-computed-tsvector-column",
@@ -180,7 +180,7 @@
       "use_when": "Need specific implementation (e.g., RRF algorithm, indexing)"
     },
     "tier_4_implementation": {
-      "files": "SKILL.md#acme-hybrid-search-implementation",
+      "files": "SKILL.md#skillforges-hybrid-search-implementation",
       "tokens": "200+ each",
       "use_when": "Ready to implement with complete code examples"
     }
@@ -193,7 +193,7 @@
       "use_when": "Need current PGVector API documentation"
     },
     "database_testing": {
-      "tool": "acme-postgres-dev",
+      "tool": "your-postgres-mcp",
       "use_when": "Testing search queries and performance"
     }
   }

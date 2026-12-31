@@ -14,6 +14,8 @@ Cache LLM responses by semantic similarity.
 
 ## Cache Hierarchy
 
+The times show orders of magnitude, not measurements.
+
 ```
 Request → L1 (Exact) → L2 (Semantic) → L3 (Prompt) → L4 (LLM)
            ~1ms         ~10ms           ~2s          ~3s
@@ -118,3 +120,7 @@ async def get_llm_response(query: str, agent_type: str) -> dict:
 - `prompt-caching` - Provider-native caching
 - `embeddings` - Vector generation
 - `cache-cost-tracking` - Langfuse integration
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

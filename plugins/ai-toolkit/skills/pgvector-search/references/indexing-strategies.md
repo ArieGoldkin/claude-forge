@@ -10,7 +10,7 @@
 - [Tuning HNSW](#tuning-hnsw)
 - [Query-Time Tuning](#query-time-tuning)
 - [Indexing Best Practices](#indexing-best-practices)
-- [Acme Production Setup](#acme-production-setup)
+- [SkillForge Production Setup](#skillforge-production-setup)
 - [Maintenance](#maintenance)
 - [References](#references)
 - [Performance Optimizations](#performance-optimizations)
@@ -50,6 +50,8 @@ WITH (lists = 100);
 
 ### Performance
 
+Estimates from the source project (SkillForge, now OrchestKit), which gives no test setup. Measure on your own data.
+
 ```
 Dataset: 100k vectors (1024 dims)
 Index size: ~400 MB
@@ -87,24 +89,28 @@ WITH (m = 16, ef_construction = 64);
 - **Query-heavy workloads** (reads >> writes)
 - **Production systems** (need fast queries)
 
-**Acme uses HNSW.**
+**SkillForge uses HNSW.**
 
 ### Performance
+
+Estimates from the source project (SkillForge, now OrchestKit), which gives no test setup. Measure on your own data.
 
 ```
 Dataset: 100k vectors (1024 dims)
 Index size: ~800 MB
 Index time: ~20 minutes
-Query time: ~3ms (top 10)  ← 17x faster than IVFFlat!
+Query time: ~3ms (top 10)
 ```
 
 ---
 
 ## Comparison Table
 
+Speed, size, build time and recall are the same estimates, for 100k vectors.
+
 | Metric | IVFFlat | HNSW |
 |--------|---------|------|
-| **Query speed** | 50ms | 3ms (17x faster) |
+| **Query speed** | ~50ms | ~3ms |
 | **Index size** | 400 MB | 800 MB |
 | **Index time** | 2 min | 20 min |
 | **Updates** | Fast rebuild | Slow rebuild |
@@ -112,7 +118,7 @@ Query time: ~3ms (top 10)  ← 17x faster than IVFFlat!
 | **Recall@10** | 0.85-0.95 | 0.95-0.99 |
 | **Best for** | < 100k vectors | 100k+ vectors |
 
-**Acme:** 415 vectors now, planning for 100k+ → **HNSW**
+**SkillForge:** 415 vectors now, planning for 100k+ → **HNSW**
 
 ---
 
@@ -129,7 +135,7 @@ USING hnsw (embedding vector_l2_ops)
 USING hnsw (embedding vector_ip_ops)
 ```
 
-**Acme uses cosine** (standard for embeddings).
+**SkillForge uses cosine** (standard for embeddings).
 
 ---
 
@@ -139,13 +145,13 @@ USING hnsw (embedding vector_ip_ops)
 
 ```sql
 -- Low m (faster build, lower recall)
-WITH (m = 8)   -- Build: 10 min, Query: 5ms, Recall: 0.90
+WITH (m = 8)
 
 -- Default m (balanced)
-WITH (m = 16)  -- Build: 20 min, Query: 3ms, Recall: 0.95
+WITH (m = 16)
 
 -- High m (slower build, higher recall)
-WITH (m = 32)  -- Build: 40 min, Query: 2ms, Recall: 0.98
+WITH (m = 32)
 ```
 
 **Rule of thumb:** `m = 16` for most use cases.
@@ -154,13 +160,13 @@ WITH (m = 32)  -- Build: 40 min, Query: 2ms, Recall: 0.98
 
 ```sql
 -- Low ef (fast build, lower quality)
-WITH (ef_construction = 32)  -- Build: 10 min, Recall: 0.90
+WITH (ef_construction = 32)
 
 -- Default ef (balanced)
-WITH (ef_construction = 64)  -- Build: 20 min, Recall: 0.95
+WITH (ef_construction = 64)
 
 -- High ef (slow build, high quality)
-WITH (ef_construction = 128) -- Build: 40 min, Recall: 0.98
+WITH (ef_construction = 128)
 ```
 
 **Rule of thumb:** `ef_construction = 64` for production.
@@ -183,7 +189,7 @@ LIMIT 10;
 
 **Default ef_search = 40.**
 
-**Acme uses default** (sufficient for 415 vectors).
+**SkillForge uses default** (sufficient for 415 vectors).
 
 ---
 
@@ -225,7 +231,7 @@ WHERE indexname = 'idx_chunks_embedding';
 
 ---
 
-## Acme Production Setup
+## SkillForge Production Setup
 
 ```sql
 -- backend/app/db/migrations/versions/xxx_add_vector_indexes.py
@@ -251,7 +257,7 @@ def upgrade():
     """)
 ```
 
-**Index sizes (415 chunks):**
+**Index sizes reported by the source project (415 chunks):**
 - HNSW: 3.2 MB
 - GIN: 1.8 MB
 - B-tree (x2): 0.5 MB
@@ -291,7 +297,7 @@ WHERE indexname = 'idx_chunks_embedding';
 
 - [PGVector Indexing Guide](https://github.com/pgvector/pgvector#indexing)
 - [HNSW Algorithm Paper](https://arxiv.org/abs/1603.09320)
-- Acme: `backend/app/db/migrations/` (index definitions)
+- SkillForge: `backend/app/db/migrations/` (index definitions)
 
 ---
 
@@ -313,7 +319,7 @@ WHERE to_tsvector('english', content) @@ to_tsquery('database')
 WHERE content_tsvector @@ to_tsquery('database')
 ```
 
-**Speedup:** 5-10x faster for keyword search
+**Effect:** faster keyword search, because the query no longer computes the vector for each row
 
 ---
 
@@ -336,10 +342,10 @@ CREATE INDEX idx_embedding ON chunks
     WITH (m = 16, ef_construction = 64);
 ```
 - Slower indexing
-- **Much faster queries** (10-100x)
+- **Much faster queries** on large tables
 - Scales to millions of vectors
 
-**Acme uses HNSW (415 chunks, room to scale to 10M+).**
+**SkillForge used HNSW for its 415 chunks.**
 
 ---
 
@@ -408,7 +414,7 @@ if is_technical_query(query) and chunk.content_type == "code_block":
     rrf_score *= 1.2
 ```
 
-**Acme Evaluation:**
+**SkillForge results** (reported by the source project, not measured here):
 - **Before boosting:** 91.1% pass rate, 0.647 MRR (Hard queries)
 - **After boosting:** 91.6% pass rate, 0.686 MRR (Hard queries)
 - **Improvement:** +0.5% pass rate, +6% MRR

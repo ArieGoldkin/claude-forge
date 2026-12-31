@@ -78,3 +78,7 @@ Deterministic testing patterns for non-deterministic LLM outputs. Covers quality
 - `vcr-http-recording` - Record LLM responses
 - `unit-testing` - Test fundamentals
 - `/experiment` - Autonomous iteration on evaluator quality
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

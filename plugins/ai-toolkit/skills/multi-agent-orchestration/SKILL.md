@@ -204,3 +204,7 @@ class AgentBus:
 - `langgraph` (supervisor pattern) - LangGraph supervisor pattern
 - `langgraph` (parallel execution) - Fan-out/fan-in with LangGraph
 - `agent-loops` - Single agent patterns
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

@@ -1,5 +1,7 @@
 # Authentication Flows
 
+<!-- Contains passages changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 Patterns for handling login, OAuth, MFA, and authenticated sessions using the auth vault and browser profiles.
 
 ## Table of Contents

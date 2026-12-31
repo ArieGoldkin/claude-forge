@@ -2,6 +2,32 @@
 
 All notable changes to the engineering-toolkit (`etk`) plugin will be documented in this file.
 
+## [2.20.0] - 2026-12-31 — the cmux and conduct skills and two review texts are removed
+
+### Removed
+
+- **The `cmux` skill, because it started from GPL-3.0-or-later text and this repository is MIT.** It began as an adaptation of the skills that
+  [manaflow-ai/cmux](https://github.com/manaflow-ai/cmux) publishes. For cmux, use the project's own skills.
+- **`conduct`, with its command and its launcher, because it was built on the `cmux` skill.** Its license is not the reason. To choose how to run a
+  piece of work, use `/etk:auto-research`, or `/etk:develop` for a feature and `/etk:fix-bug` for a bug.
+- Older versions in this repository's Git history still contain the `cmux` skill, and the two review texts and the comparison page named below.
+
+### Changed
+
+- **Two review texts that were adapted from review skills inside Claude Code are gone.** `code-review-playbook/references/finder-angles.md` is
+  removed. `false-positive-filtering.md` is back to its version from before 2.10.0, so the list of security precedents is gone and its four filters stay. The comparison page in `docs/reviews/` is
+  removed too.
+- The Code Quality agent uses its own checklist again, as before 2.10.0. `review-mr` no longer hands out the finder angles.
+
+## [2.19.1] - 2026-12-31 — credits for third-party text
+
+### Added
+
+- **`THIRD_PARTY_NOTICES.md` names the outside sources that we found in this plugin, with their licenses**: Matt Pocock's skills (`caveman`, `zoom-out`, `audit-skill`),
+  loop-engineering (`agent-loops`, `auto-research`), OrchestKit (parts of `agent-loops` and `brainstorming`), and debug-skill and superpowers
+  (approaches, no shared wording), all MIT. It also lists the texts that began in `ai-agent-hub`, with that
+  project's license.
+
 ## [2.19.0] - 2026-08-05 — forking strips the interactive channel; Socratic mode restored (#134)
 
 ### Fixed
@@ -493,17 +519,17 @@ The autonomy docs mapped the ~6 auto-research *routes* to rungs, but never answe
 
 ## [2.10.0] - 2026-07-10 — adopt Anthropic's review-skill patterns into the review process
 
-Capability adoption from Anthropic's bundled `code-review` / `simplify` / `security-review` / `verify` skills (extracted from the Claude Code binary and compared in `docs/reviews/2026-07-10_anthropic-review-skills-vs-etk.md`). Sharpens `review-mr` and disambiguates `verify` — **capability, not substrate** (the built-ins are cited, never rebuilt). Documentation/skill-definition only — no runtime hook behavior changed, no `dist` rebuild.
+Took over review guidance from Anthropic's bundled `code-review`, `simplify`, `security-review` and `verify` skills, extracted from the Claude Code binary. Text only: no hook changed.
 
 ### Added
 
-- **Finder-angle taxonomy** (`code-review-playbook/references/finder-angles.md`, new): single-sourced correctness angles **A–E** (line-scan, removed-behavior auditor, cross-file tracer, language pitfalls, **wrapper/proxy correctness**), cleanup angles (Reuse / Simplification / Efficiency / Altitude), and a **Conventions (CLAUDE.md)** angle (quote the exact rule + line, no style vibes). Wired into the always-launched Code Quality agent and referenced from `review-mr` Phase 5 so every agent hunts with the relevant lenses.
-- **Security-finding precedents** in `false-positive-filtering.md`: a curated validity gate (framework-safe XSS, client-side authz, trusted env/CLI inputs, path-only SSRF, DOS out of scope, memory-safety in memory-safe languages, test/docs-only) so the Security agent raises only concrete, exploitable findings — complements (does not weaken) the existing "security is never downgraded" exemptions.
+- `code-review-playbook/references/finder-angles.md`, adapted from those skills, and used by `review-mr`'s agents. Removed in 2.20.0.
+- A list of security precedents in `false-positive-filtering.md`, also adapted from them. Removed in 2.20.0.
 
 ### Changed
 
-- **`review-mr` positioning**: added a **local pre-commit layer** note positioning CC's built-in **`/code-review`** (working-tree diff pass, `--fix`/`--comment`) and **`/simplify`** (auto-applied cleanup) as the local layer that precedes an MR-level `review-mr` — alongside the existing `/ultrareview` + `/security-review` cross-references. Cite-don't-duplicate; `review-mr` keeps the policy/grading/dual-VCS-posting layer the built-ins lack.
-- **`verify` disambiguation**: `/etk:verify` (static checks — tests / lint / typecheck evidence) vs the built-in `/verify` (runtime observation — runs the app, drives the surface) are now explicitly positioned as **complementary** (same name, opposite method), resolving the collision. The runtime-observation capability is deliberately **not** rebuilt.
+- **`review-mr`** says how it relates to the built-in `/code-review` and `/simplify`: they run locally before a commit, `review-mr` works on the merge request.
+- **`verify`** says how it differs from the built-in `/verify`: ours runs tests, lint and type checks, the built-in one runs the app.
 
 ## [2.9.0] - 2026-07-09 — new `/etk:prepare-pr` skill (VCS-agnostic) + pipeline wiring (cross-fork adoption)
 
