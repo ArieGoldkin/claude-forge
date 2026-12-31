@@ -1,7 +1,7 @@
 # dtk — DevOps Toolkit (Claude Code Plugin)
 
 > **Plugin Name**: dtk (formerly `devops-toolkit`, renamed in v2.0.0)
-> **Version**: 2.0.15
+> **Version**: 2.0.16
 > **Last Updated**: 2026-08-04
 
 ## Overview

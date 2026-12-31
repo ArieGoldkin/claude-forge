@@ -1,4 +1,5 @@
 #!/bin/bash
+# Contains passages changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md.
 # Template: Authenticated Session Management
 # Login once, save state, reuse for subsequent sessions
 #

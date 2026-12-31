@@ -142,3 +142,7 @@ See [references/security.md](${CLAUDE_SKILL_DIR}/references/security.md).
 
 - `browser-content-capture` (ftk) — content extraction from JS-rendered SPAs / login-walled pages using agent-browser
 - `cover` (etk) — E2E generation: agent-browser for discovery + ARIA-snapshot diffing (Phases 3b/4b) for accessibility regression, Playwright for codification. See [references/aria-snapshot-diffing.md](${CLAUDE_SKILL_DIR}/references/aria-snapshot-diffing.md)
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT), and changed from [Vercel's agent-browser](https://github.com/vercel-labs/agent-browser) (Apache-2.0). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

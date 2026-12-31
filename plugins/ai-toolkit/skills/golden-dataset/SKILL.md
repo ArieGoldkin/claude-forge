@@ -19,6 +19,8 @@ A **golden dataset** is a curated collection of high-quality examples used for r
 
 ### Example Golden Dataset Metrics
 
+The source project's (OrchestKit's) dataset, shown for scale. These are not targets or defaults.
+
 | Metric | Value |
 |--------|-------|
 | Documents | 98 completed |
@@ -120,3 +122,7 @@ Schema checks, duplicate detection, and coverage analysis for ensuring every ent
 
 **Version:** 1.0.0 (December 2025)
 **Issue:** #599
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

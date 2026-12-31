@@ -98,7 +98,7 @@ Query
 
 ---
 
-## Acme's Hybrid Search Implementation
+## SkillForge's Hybrid Search Implementation
 
 ### Database Schema
 
@@ -150,7 +150,7 @@ The `hybrid_search()` function in `chunk_repository.py` executes a 4-step pipeli
 3. **RRF fusion** -- full outer join with `1/(60+rank)` scoring
 4. **Fetch full chunks** -- join back to chunks table, return top k
 
-Key design choices: 3x fetch multiplier for better RRF coverage, pre-computed tsvector column (5-10x faster), full outer join to include results from either retriever, and optional content type pre-filtering.
+Key design choices: 3x fetch multiplier for better RRF coverage, pre-computed tsvector column (nothing to compute per query), full outer join to include results from either retriever, and optional content type pre-filtering.
 
 ---
 
@@ -158,10 +158,10 @@ Key design choices: 3x fetch multiplier for better RRF coverage, pre-computed ts
 
 Key optimizations for production pgvector hybrid search pipelines:
 
-- **Pre-computed tsvector column** -- `GENERATED ALWAYS AS` stored column with GIN index. 5-10x faster than computing `to_tsvector()` at query time.
-- **HNSW index** (over IVFFlat) -- 10-100x faster queries, scales to millions of vectors. Typical config: `m=16, ef_construction=64`.
+- **Pre-computed tsvector column** -- `GENERATED ALWAYS AS` stored column with GIN index, so queries don't compute `to_tsvector()`.
+- **HNSW index** (over IVFFlat) -- faster queries for a slower, larger build; scales to millions of vectors. Typical config: `m=16, ef_construction=64`.
 - **Iterative index scans** (pgvector 0.8.0) -- `SET hnsw.iterative_scan = 'relaxed_order'` ensures filtered queries return full result sets.
-- **Metadata boosting** -- Section title (1.5x), document path (1.15x), and content type (1.2x) boosts applied after RRF. In production systems this improved MRR by ~6%.
+- **Metadata boosting** -- Section title (1.5x), document path (1.15x), and content type (1.2x) boosts applied after RRF. The source project (OrchestKit) reported about 6% better MRR; measure your own.
 
 **Detailed optimizations and index tuning:** See [references/indexing-strategies.md](${CLAUDE_SKILL_DIR}/references/indexing-strategies.md)
 **Metadata filtering and boosting strategies:** See [references/metadata-filtering.md](${CLAUDE_SKILL_DIR}/references/metadata-filtering.md)
@@ -227,7 +227,7 @@ Test hybrid search using golden dataset evaluation with pass rate and MRR metric
 - [PGVector GitHub](https://github.com/pgvector/pgvector)
 - [HNSW Index Guide](https://github.com/pgvector/pgvector#hnsw)
 
-### Acme Implementation
+### SkillForge Implementation
 - `backend/app/db/repositories/chunk_repository.py` - Hybrid search implementation
 - `backend/app/shared/services/search/search_service.py` - Search service layer
 - `backend/app/core/constants.py` - Search constants (fetch multiplier, boosting factors)
@@ -240,5 +240,9 @@ Test hybrid search using golden dataset evaluation with pass rate and MRR metric
 ---
 
 **Version:** 1.1.0 (January 2026)
-**Status:** Production-ready patterns from Acme's 415-chunk golden dataset
+**Status:** Patterns from SkillForge (now OrchestKit), which used a 415-chunk dataset
 **Updated:** pgvector 0.8.0 iterative scan support
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

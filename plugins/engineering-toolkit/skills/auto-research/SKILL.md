@@ -545,3 +545,7 @@ or disambiguation rules. Expected accuracy: 95%+ on the benchmark entries.
 - `/prepare-pr` — Author a structured MR/PR description and open it (routing target for `ship`)
 - `/hipaa-compliance-checker` — Health-data security/compliance analysis (routing target for `compliance`)
 - `agent-loops` — Named agentic patterns including the Karpathy Loop (theory reference)
+
+---
+
+Credit: parts adapted from [loop-engineering](https://github.com/cobusgreyling/loop-engineering) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

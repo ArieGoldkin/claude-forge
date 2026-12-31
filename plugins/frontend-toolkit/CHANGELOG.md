@@ -2,6 +2,20 @@
 
 All notable changes to the frontend-toolkit (`ftk`) plugin will be documented in this file.
 
+## [2.4.1] - 2026-12-31 — credits for third-party text
+
+### Added
+
+- **`THIRD_PARTY_NOTICES.md` names the outside sources that we found in this plugin, with their licenses**: OrchestKit and shadcn/ui (MIT), Anthropic's playground plugin
+  and Vercel's agent-browser and json-render (Apache-2.0), and the 11 npm packages built into `mcp/dist/stitch-server.js`. It also lists the texts that began in `ai-agent-hub`, with that
+  project's license.
+- Files that hold changed text under Apache-2.0 say so near the top or in their credit line.
+- `agent-browser`, `browser-content-capture`, `playground`, `json-render` and `shadcn` end with a credit line.
+
+### Fixed
+
+- Two speed claims without a source are now general statements (`agent-browser`, `browser-content-capture`).
+
 ## [2.4.0] - 2026-08-06 — `quickviz`: render it now, inline
 
 ### Added

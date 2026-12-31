@@ -2,6 +2,22 @@
 
 All notable changes to the ai-toolkit (`atk`) plugin will be documented in this file.
 
+## [2.0.14] - 2026-12-31 — credits for third-party text
+
+### Added
+
+- **`THIRD_PARTY_NOTICES.md` names OrchestKit (MIT, formerly SkillForge) for the text and code that came from it**, file by file, with its license. It also lists the texts that began in `ai-agent-hub`, with that
+  project's license.
+- The 12 skills with OrchestKit text end with a credit line.
+
+### Fixed
+
+- **Figures from OrchestKit name it as their source, or are gone.** This covers the places we found in `pgvector-search`, `golden-dataset`,
+  `langfuse-observability`, `langgraph` and `ollama-local`. Speed factors without a test setup, such as "17x faster", are now general statements.
+  "Real Metrics from Production" is now "Example Metrics".
+- `pgvector-search` called SkillForge "Acme" in its text. It uses the real name again.
+- Leftover issue numbers of another project are gone.
+
 ## [2.0.13] - 2026-08-01 — hook logs no longer leak into the real ~/.claude (#105)
 
 ### Fixed

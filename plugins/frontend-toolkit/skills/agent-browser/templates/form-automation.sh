@@ -1,4 +1,5 @@
 #!/bin/bash
+# Contains passages changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md.
 # Template: Form Automation Workflow
 # Fills and submits web forms with validation
 #

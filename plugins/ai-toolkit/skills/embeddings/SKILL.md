@@ -100,3 +100,7 @@ similarity = cosine_similarity(vector1, vector2)
 - `rag-retrieval` - Using embeddings for RAG pipelines
 - `pgvector-search` - Storing embeddings in PostgreSQL
 - `ollama-local` - Local embeddings with nomic-embed-text
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

@@ -1,7 +1,7 @@
 # ftk — Frontend Toolkit (Claude Code Plugin)
 
 > **Plugin Name**: ftk (formerly `frontend-toolkit`, renamed in v2.0.0)
-> **Version**: 2.4.0
+> **Version**: 2.4.1
 
 ## Overview
 

@@ -149,7 +149,7 @@ jobs:
         run: pytest tests/
 ```
 
-## Cost Comparison
+## Cost Comparison (figures from the source project, OrchestKit — measure your own)
 
 | Provider | Monthly Cost | Latency |
 |----------|-------------|---------|
@@ -187,3 +187,7 @@ ollama pull deepseek-r1:70b-q4_K_M
 - `embeddings` - Embedding patterns (works with nomic-embed-text)
 - `llm-patterns` - Evaluation and testing with local models
 - `cost-optimization` - Broader cost strategies
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

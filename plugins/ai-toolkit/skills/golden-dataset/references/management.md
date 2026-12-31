@@ -12,7 +12,7 @@ A **golden dataset** is a curated collection of high-quality examples used for:
 
 ## Example Golden Dataset
 
-**Stats (Production):**
+**The source project's (OrchestKit's) dataset, shown for scale:**
 - **98 documents** (completed content analyses)
 - **415 chunks** (embedded text segments)
 - **203 test queries** (with expected results)

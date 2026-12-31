@@ -17,7 +17,7 @@
 
 ## Overview
 
-This content analysis workflow is a production LangGraph pipeline that coordinates 8 specialist agents to analyze technical content (URLs, documents, repositories).
+This content analysis workflow comes from the source project (OrchestKit). It is a LangGraph pipeline that coordinates 8 specialist agents to analyze technical content (URLs, documents, repositories).
 
 **Architecture:**
 ```
@@ -619,7 +619,7 @@ def agent_with_compression(state):
     }
 ```
 
-**Storage savings:** 80% (compressed findings vs. raw)
+**Storage savings:** the source project (OrchestKit) reported 80% (compressed findings vs. raw)
 
 ---
 

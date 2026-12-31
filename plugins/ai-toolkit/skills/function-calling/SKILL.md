@@ -185,3 +185,7 @@ response = await llm.chat(
 - `agent-loops` - Multi-step tool use with reasoning
 - `llm-patterns` - Streaming with tool calls
 - `structured-output` - Complex output schemas
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

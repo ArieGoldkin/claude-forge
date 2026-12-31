@@ -95,7 +95,7 @@ response = await llm.generate(
 )
 ```
 
-#### Linking Prompts to Generations (Issue #564 Pattern)
+#### Linking Prompts to Generations
 
 **CRITICAL:** To make the "Number of Observations" counter work in Langfuse Prompts UI, you MUST link the `TextPromptClient` object to the generation span:
 
@@ -137,7 +137,7 @@ if prompt_client:
     langfuse.update_current_generation(prompt=prompt_client)
 ```
 
-**Note:** Cache hits (L1/L2) return `None` for `prompt_client` - linkage only happens on L3 Langfuse fetches (~5% of calls). This is acceptable for analytics.
+**Note:** Cache hits (L1/L2) return `None` for `prompt_client` - linkage only happens on L3 Langfuse fetches, so the counter covers only those calls. This is acceptable for analytics.
 
 **Prompt Versioning in UI:**
 ```
@@ -202,3 +202,7 @@ SQL queries for cost analysis, quality metrics, performance tracking, and token 
 ## Migration from LangSmith
 
 Langfuse is self-hosted, open-source, and free. Key differences: `@observe` (vs `@traceable`), built-in prompt management, no cloud lock-in. See [langfuse.com/docs](https://langfuse.com/docs) for migration details.
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

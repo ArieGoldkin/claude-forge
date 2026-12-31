@@ -1,5 +1,7 @@
 # Authentication Handling
 
+<!-- Contains passages changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 Patterns for accessing login-protected content using agent-browser.
 
 ## Table of Contents

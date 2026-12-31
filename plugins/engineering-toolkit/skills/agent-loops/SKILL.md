@@ -61,3 +61,7 @@ when to promote).
 - `langgraph-workflows` - Stateful agent graphs
 - `/experiment` - Autonomous metric-driven iteration (Karpathy Loop implementation)
 - `langfuse-observability` - LLM observability, tracing, and evaluation
+
+---
+
+Credit: parts adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT) and [loop-engineering](https://github.com/cobusgreyling/loop-engineering) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

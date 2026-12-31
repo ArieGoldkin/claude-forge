@@ -2,6 +2,15 @@
 
 All notable changes to the engineering-toolkit (`etk`) plugin will be documented in this file.
 
+## [2.19.1] - 2026-12-31 — credits for third-party text
+
+### Added
+
+- **`THIRD_PARTY_NOTICES.md` names the outside sources that we found in this plugin, with their licenses**: Matt Pocock's skills (`caveman`, `zoom-out`, `audit-skill`),
+  loop-engineering (`agent-loops`, `auto-research`), OrchestKit (parts of `agent-loops` and `brainstorming`), and debug-skill and superpowers
+  (approaches, no shared wording), all MIT. It also lists the texts that began in `ai-agent-hub`, with that
+  project's license.
+
 ## [2.19.0] - 2026-08-05 — forking strips the interactive channel; Socratic mode restored (#134)
 
 ### Fixed

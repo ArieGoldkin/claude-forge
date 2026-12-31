@@ -1,5 +1,7 @@
 # Diff Review Template
 
+<!-- Changed from the template in Anthropic's playground plugin (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 ## Table of Contents
 
 - [Layout](#layout)

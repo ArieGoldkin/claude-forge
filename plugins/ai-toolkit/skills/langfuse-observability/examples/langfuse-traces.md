@@ -5,11 +5,10 @@
 - [Overview](#overview)
 - [Trace Architecture](#trace-architecture)
 - [Implementation Examples](#implementation-examples)
-- [Real Metrics from Production](#real-metrics-from-production)
+- [Example Metrics](#example-metrics)
 - [Dashboard Queries](#dashboard-queries)
 - [Best Practices](#best-practices)
 - [References](#references)
-
 
 This document shows how to use Langfuse for end-to-end LLM observability across an 8-agent LangGraph workflow.
 
@@ -281,7 +280,10 @@ async def quality_gate_node(state: AnalysisState) -> AnalysisState:
     return state
 ```
 
-## Real Metrics from Production
+## Example Metrics
+
+The traces, tables and figures here come from the source project (OrchestKit). They show the shape of a result. Nobody measured them here, so don't use
+them as targets.
 
 ### Cost Breakdown by Agent
 
@@ -325,7 +327,7 @@ ORDER BY total_cost DESC;
 - Monthly cost: $35,000 (projected annual: $420k)
 - Average latency: 2.1s per LLM call
 
-**After Multi-Level Caching (Jan 2025):**
+**After Multi-Level Caching (Jan 2025).** These savings assume that every cache hit costs nothing, which no real prompt cache achieves:
 - L1 (Prompt Cache): 90% hit rate → $31,500 saved (90% savings on cache hits)
 - L2 (Semantic Cache): 75% hit rate on L1 misses → $2,625 saved (85% savings)
 - Final monthly cost: $875
@@ -393,14 +395,14 @@ GROUP BY DATE(timestamp)
 ORDER BY date;
 ```
 
-**Results (Last 30 Days):**
+**Example results:**
 | Date | Completeness | Accuracy | Coherence | Depth | Overall |
 |------|--------------|----------|-----------|-------|---------|
 | 2025-01-15 | 0.83 | 0.91 | 0.87 | 0.76 | 0.84 |
 | 2025-01-16 | 0.85 | 0.92 | 0.88 | 0.78 | 0.86 |
 | 2025-01-17 | 0.84 | 0.90 | 0.86 | 0.75 | 0.84 |
 
-**Trend:** Quality scores stable, depth improving (+4% since truncation fix)
+**How to read it:** compare the days. In this example the scores are stable.
 
 ### Slow Trace Detection
 

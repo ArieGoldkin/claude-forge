@@ -96,3 +96,7 @@ Three ftk skills answer "show me this" and the boundary is by **deliverable**, n
 - **`playground`** (this) — a persisted, interactive HTML file the user opens and manipulates. Reach for it when the artifact outlives the conversation.
 - **`quickviz`** — a diagram rendered inline in the chat reply, immediately, writing no file. Reach for it when the answer *is* the picture. If a request needs no interactivity and no persistence, it belongs there, not here.
 - **`ascii-visualizer`** — a diagram written into a document. Bordered boxes use ASCII; file trees use Unicode.
+
+---
+
+Credit: changed from [Anthropic's playground plugin](https://github.com/anthropics/claude-plugins-official) (Apache-2.0), and adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

@@ -9,7 +9,7 @@
 - [Prompt Labels](#prompt-labels)
 - [Best Practices](#best-practices)
 - [4-Level Prompt Caching Architecture](#4-level-prompt-caching-architecture)
-  - [L4 Jinja2 Template Fallback (Issue #414)](#l4-jinja2-template-fallback-issue-414)
+  - [L4 Jinja2 Template Fallback](#l4-jinja2-template-fallback)
   - [Variable Syntax Distinction](#variable-syntax-distinction)
 - [Migration from Hardcoded Prompts (DEPRECATED)](#migration-from-hardcoded-prompts-deprecated)
 - [References](#references)
@@ -152,7 +152,7 @@ A multi-level caching strategy with Jinja2 templates as L4 fallback:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### L4 Jinja2 Template Fallback (Issue #414)
+### L4 Jinja2 Template Fallback
 
 When Langfuse is unavailable, the application falls back to Jinja2 templates:
 

@@ -1,6 +1,8 @@
 # Snapshot + Refs Workflow
 
-The core innovation of agent-browser: compact element references that reduce context by 93%.
+<!-- Changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
+The core innovation of agent-browser: compact element references that keep the context small.
 
 ## Table of Contents
 

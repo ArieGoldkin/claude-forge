@@ -1,5 +1,7 @@
 # Browser Content Capture Checklist
 
+<!-- Contains passages changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 Use this checklist when capturing content from web pages using agent-browser.
 
 ## Table of Contents

@@ -214,3 +214,7 @@ messages = [
 - `semantic-caching` - Redis similarity caching
 - `cache-cost-tracking` - Cost monitoring
 - `llm-patterns` - Streaming with caching
+
+---
+
+Credit: adapted from [OrchestKit](https://github.com/yonatangross/orchestkit) (MIT). Details: `THIRD_PARTY_NOTICES.md` in the plugin folder.

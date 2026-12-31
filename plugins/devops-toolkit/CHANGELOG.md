@@ -2,6 +2,13 @@
 
 All notable changes to the devops-toolkit (`dtk`) plugin will be documented in this file.
 
+## [2.0.16] - 2026-12-31 — credits for third-party text
+
+### Added
+
+- `THIRD_PARTY_NOTICES.md` prints the license of `mattpocock/skills` (MIT) for `setup-pre-commit`. It also lists the texts that began in `ai-agent-hub`, with that
+  project's license.
+
 ## [2.0.15] - 2026-08-04 — corrected the exit-code-2 claim in the output-helper reference (#67)
 
 ### Changed

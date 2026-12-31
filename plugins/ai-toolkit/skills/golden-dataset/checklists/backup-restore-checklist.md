@@ -14,6 +14,8 @@
 
 **Use this checklist to ensure safe, reliable backup and restoration of golden datasets**
 
+The counts and rates below (98 documents, 415 chunks, 203 queries, 91.6%) are the source project's (OrchestKit's). Replace them with your own.
+
 ---
 
 ## Pre-Backup Checklist

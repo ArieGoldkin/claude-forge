@@ -1,5 +1,7 @@
 # Streaming Patterns
 
+<!-- Contains examples changed from Vercel's json-render (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 ## Table of Contents
 - [JSON Patch Streaming](#json-patch-streaming)
 - [SSE Server Implementation](#sse-server-implementation)

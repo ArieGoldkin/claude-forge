@@ -1,5 +1,7 @@
 # Video Recording
 
+<!-- Changed from Vercel's agent-browser (Apache-2.0); see THIRD_PARTY_NOTICES.md. -->
+
 Record browser sessions as WebM videos for debugging, documentation, and auditing.
 
 ## Table of Contents

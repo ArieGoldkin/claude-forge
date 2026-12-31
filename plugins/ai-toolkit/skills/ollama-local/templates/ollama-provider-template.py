@@ -12,8 +12,6 @@ Environment:
     OLLAMA_MODEL_REASONING=deepseek-r1:70b
     OLLAMA_MODEL_CODING=qwen2.5-coder:32b
     OLLAMA_MODEL_EMBED=nomic-embed-text
-
-Issue #606: CI Cost Reduction via Local Models
 """
 
 from __future__ import annotations
