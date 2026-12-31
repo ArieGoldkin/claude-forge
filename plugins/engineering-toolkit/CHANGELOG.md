@@ -2,6 +2,16 @@
 
 All notable changes to the engineering-toolkit (`etk`) plugin will be documented in this file.
 
+## [2.20.0] - 2026-12-31 — the cmux and conduct skills are removed
+
+### Removed
+
+- **The `cmux` skill, because it started from GPL-3.0-or-later text and this repository is MIT.** It began as an adaptation of the skills that
+  [manaflow-ai/cmux](https://github.com/manaflow-ai/cmux) publishes. For cmux, use the project's own skills.
+- **`conduct`, with its command and its launcher, because it was built on the `cmux` skill.** Its license is not the reason. To choose how to run a
+  piece of work, use `/etk:auto-research`, or `/etk:develop` for a feature and `/etk:fix-bug` for a bug.
+- Older versions in this repository's Git history still contain the `cmux` skill.
+
 ## [2.19.1] - 2026-12-31 — credits for third-party text
 
 ### Added
