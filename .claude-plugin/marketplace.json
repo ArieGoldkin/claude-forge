@@ -2,7 +2,7 @@
   "name": "claude-forge",
   "owner": {
     "name": "Arie Goldkin",
-    "email": "ariegoldkin88@gmail.com"
+    "email": "34339295+ArieGoldkin@users.noreply.github.com"
   },
   "metadata": {
     "description": "Claude Forge \u2014 a suite of domain-agnostic Claude Code plugins sharing hook infrastructure via directory-level symlinks (session continuity, DevOps/AWS/Terraform, AI/LLM patterns, frontend & UI, engineering & code review).",
